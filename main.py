@@ -1,6 +1,16 @@
+from fastapi import FastAPI
+
+app = FastAPI()
+
+
+@app.get("/")
 def main():
-    print("Hello from mythic-rpg!")
+    return {
+        "message": "Hello World"
+    }
 
-
-if __name__ == "__main__":
-    main()
+@app.get("/welcome/{name}")
+def welcome(name: str) -> dict:
+    return {
+        "message": f"Hello honorary knight {name} !!"
+    }
